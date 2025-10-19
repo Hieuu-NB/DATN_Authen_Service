@@ -1,0 +1,5 @@
+httpContextPath: /
+httpPort: 8080
+metricPort: 10001
+dataSource:
+  url: $ABC$

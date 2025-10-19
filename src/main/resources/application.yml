@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT}
+
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME}
+  security:
+    cors:
+      allowed-origins: ${SPRING_SECURITY_CORS_ALLOWED_ORIGINS}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+      show-sql: ${SPRING_JPA_SHOW_SQL}
+      properties:
+        format_sql: ${SPRING_JPA_PROPERTIES_FORMAT_SQL}
+  jwt:
+#    base64-secret: ${SPRING_JWT_BASE64_SECRET}
+    token-validity-in-seconds: ${SPRING_JWT_TOKEN_VALIDITY}
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+application:
+  security:
+    rsa:
+      rsa-public-key: ${APPLICATION_SECURITY_RSA_PUBLIC_KEY}
+      rsa-private-key: ${APPLICATION_SECURITY_RSA_PRIVATE_KEY}
+    jwt:
+      access-token-validity-in-seconds: ${APPLICATION_SECURITY_JWT_ACCESS_TOKEN_VALIDITY}
+      refresh-token-validity-in-seconds: ${APPLICATION_SECURITY_JWT_REFRESH_TOKEN_VALIDITY}
